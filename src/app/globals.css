@@ -1,26 +1,167 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #080e20;
+  --foreground: #ffffff;
+  /* Additive shadcn tokens, aligned with the New Year palette. */
+  --card: #0b1024;
+  --card-foreground: #ffffff;
+  --popover: #0b1024;
+  --popover-foreground: #ffffff;
+  --primary: #d4af37;
+  --primary-foreground: #080e20;
+  --secondary: #151c34;
+  --secondary-foreground: #ffffff;
+  --accent: #f2d68b;
+  --accent-foreground: #080e20;
+  --muted-foreground: #bfc7db;
+  --border: rgb(191 199 219 / 20%);
+  --input: rgb(191 199 219 / 20%);
+  --ring: #f2d68b;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --radius: 0.75rem;
+  color-scheme: dark;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-midnight: #080e20;
+  --color-deep: #0b1024;
+  --color-gold: #d4af37;
+  --color-gold-light: #f2d68b;
+  --color-muted: #bfc7db;
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --font-sans: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  --font-serif: var(--font-display-serif), Georgia, "Times New Roman", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--background);
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
+  background-image: linear-gradient(
+    180deg,
+    var(--color-deep) 0%,
+    var(--color-midnight) 42%,
+    var(--color-midnight) 100%
+  );
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: rgb(212 175 55 / 35%);
+  color: #ffffff;
+}
+
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.18;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: var(--star-peak, 0.75);
+    transform: scale(1.15);
+  }
+}
+
+@keyframes mote-drift {
+  0% {
+    opacity: 0.2;
+    transform: translate3d(0, 14px, 0);
+  }
+  50% {
+    opacity: var(--mote-peak, 0.6);
+  }
+  100% {
+    opacity: 0.22;
+    transform: translate3d(12px, -28px, 0);
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.star {
+  animation: star-twinkle var(--twinkle-duration, 6s) ease-in-out
+    var(--twinkle-delay, 0s) infinite;
+}
+
+.mote {
+  animation: mote-drift var(--drift-duration, 22s) ease-in-out
+    var(--drift-delay, 0s) infinite alternate;
+}
+
+.reveal {
+  animation: reveal-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+@keyframes greeting-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.greeting-reveal {
+  animation: greeting-reveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .star,
+  .mote,
+  .reveal,
+  .greeting-reveal {
+    animation: none;
+  }
+
+  .reveal,
+  .greeting-reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
