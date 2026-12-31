@@ -2,6 +2,7 @@
 
 import { ChevronDown, Sparkles } from "lucide-react";
 import type { CSSProperties } from "react";
+import BrightKilnCredit from "./BrightKilnCredit";
 import Demo from "./demo";
 import PersonalizedGreeting from "./PersonalizedGreeting";
 import StarField from "./StarField";
@@ -116,20 +117,10 @@ export default function WelcomeScreen() {
         </div>
 
         <footer className="relative z-10 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4 text-center sm:px-8">
-          <p
-            className="reveal text-xs tracking-[0.04em] text-muted/80"
+          <BrightKilnCredit
+            className="reveal"
             style={{ "--reveal-delay": "840ms" } as RevealStyle}
-          >
-            A little creation by{" "}
-            <a
-              href="https://brightkiln.in"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-sm font-medium text-muted underline decoration-gold/40 underline-offset-4 transition-colors duration-200 hover:text-gold-light hover:decoration-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light focus-visible:ring-offset-2 focus-visible:ring-offset-midnight"
-            >
-              BrightKiln
-            </a>
-          </p>
+          />
         </footer>
       </section>
 
